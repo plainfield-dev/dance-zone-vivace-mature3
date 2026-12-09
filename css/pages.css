@@ -1095,14 +1095,25 @@ body.curtain-skipped .hero-photo-main {
   background: rgba(43, 29, 26, 0.56);
 }
 
-/* Top Decision CTA inside .cta stays Carbon 950 pill + white text */
+/* Official LINE CTA inside .cta uses LINE Green pill + white text */
 .cta.mortex .btn-line {
-  background: var(--carbon-950);
+  background: var(--line-green);
   color: var(--surface-white);
 }
 
-.cta.mortex .btn-line:hover {
-  background: var(--carbon-900);
+.cta.mortex .btn-line:hover,
+.cta.mortex .btn-line:focus-visible {
+  background: var(--line-green-hover);
+  color: var(--surface-white);
+}
+
+.cta.mortex .btn-line:active {
+  background: var(--line-green-active);
+}
+
+.cta.mortex .btn-line:focus-visible {
+  outline: 3px solid var(--line-green-ring);
+  outline-offset: 3px;
 }
 
 /* Secondary buttons inside .cta stay text-only Cobalt 600 */

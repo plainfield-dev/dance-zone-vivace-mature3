@@ -53,6 +53,12 @@
   --accent-cobalt-tint: rgba(23, 90, 228, 0.09);
   --accent-cobalt-line: rgba(23, 90, 228, 0.34);
 
+  /* Official LINE Button Exception — LINE Green ONLY */
+  --line-green: #06c755;
+  --line-green-hover: #05a847;
+  --line-green-active: #04913d;
+  --line-green-ring: #048a3a;
+
   /* Pastel Status / Category Badges (soft surface + deep tonal ink) */
   --badge-rose-bg: #f4e8e5;
   --badge-rose-ink: #6e3b33;
