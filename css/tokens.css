@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Design Tokens — Dance zone VIVACE / Style C Renewed 2 (Isaac × dinggao Full)
+   --------------------------------------------------------------------------
+   Color System (60-30-10 Warm Neutral + Single Accent):
+     60% Base    : Gesso 50 (#F9F8F5), White (#FFFFFF), Gesso 100 (#F0EEE8), Linen 100 (#F4EEE3)
+     30% Support : Carbon 950 (#2B1D1A), Carbon 800 (#4A423D), Carbon 600 (#6E6B62), Pastel badges
+     10% Accent  : Cobalt 600 (#175AE4) — interactive elements & active states ONLY
+   Primary CTA   : Carbon 950 (#2B1D1A) pill + white text
+   Secondary CTA : Text-only interactive link
+   dinggao Spec  :
+     - Exponential damping: damp(k, dt) = 1 - exp(-k * min(dt, 0.05))
+     - Underdamped spring: zeta 0.59–0.71, cubic-bezier(0.22, 1, 0.36, 1), smootherstep
+     - Velocity stretch: up to +24% / -8.5%
+     - Optical glass: blur + edge refraction + RGB dispersion (1.14 / 1.00 / 0.86)
+                      + specular highlight + cool translucent shadow
+   ========================================================================== */
+
+:root {
+  color-scheme: only light;
+
+  /* 60% Warm Neutral Surfaces (Isaac palette preserved) */
+  --gesso-50: #f9f8f5;
+  --gesso-100: #f0eee8;
+  --linen-100: #f4eee3;
+  --surface-white: #ffffff;
+  --carbon-950: #2b1d1a;
+  --carbon-900: #362824;
+  --carbon-800: #4a423d;
+  --carbon-600: #6e6b62;
+  --carbon-400: #9b958b;
+
+  /* Semantic Surface Aliases */
+  --bg-page: var(--gesso-50);
+  --bg-white: var(--surface-white);
+  --bg-mist: var(--gesso-100);
+  --bg-linen: var(--linen-100);
+  --bg-blush: var(--linen-100);
+  --bg-silver: var(--gesso-100);
+  --bg-mortex: var(--carbon-900);
+  --bg-mortex-deep: var(--carbon-950);
+  --bg-mortex-ink: #221614;
+
+  /* Ink */
+  --ink-primary: var(--carbon-950);
+  --ink-secondary: var(--carbon-800);
+  --ink-muted: var(--carbon-600);
+  --ink-on-dark: #f9f8f5;
+  --ink-on-dark-soft: #d7d0c7;
+
+  /* 10% Single Interactive Accent — Cobalt 600 ONLY */
+  --accent-cobalt: #175ae4;
+  --accent-cobalt-hover: #1147b8;
+  --accent-cobalt-tint: rgba(23, 90, 228, 0.09);
+  --accent-cobalt-line: rgba(23, 90, 228, 0.34);
+
+  /* Pastel Status / Category Badges (soft surface + deep tonal ink) */
+  --badge-rose-bg: #f4e8e5;
+  --badge-rose-ink: #6e3b33;
+  --badge-sage-bg: #e7efe9;
+  --badge-sage-ink: #2e5242;
+  --badge-ochre-bg: #f3ecda;
+  --badge-ochre-ink: #664f21;
+  --badge-slate-bg: #e8edf5;
+  --badge-slate-ink: #2c4673;
+  --badge-stone-bg: #ebe7df;
+  --badge-stone-ink: #5a544c;
+
+  /* Surface ink — swapped by light sections */
+  --surface-ink: var(--carbon-950);
+  --surface-ink-soft: var(--carbon-800);
+  --surface-line: rgba(43, 29, 26, 0.11);
+  --surface-card: var(--surface-white);
+
+  /* Warm Borders & Dividers */
+  --line-subtle: rgba(43, 29, 26, 0.10);
+  --line-strong: rgba(43, 29, 26, 0.22);
+  --line-on-dark: rgba(249, 248, 245, 0.18);
+
+  /* dinggao Optical Glass — Blur + Edge Refraction + RGB Chromatic Fringe (1.14/1.00/0.86) + Cool Translucent Shadow */
+  --glass-bg: rgba(249, 248, 245, 0.68);
+  --glass-bg-strong: rgba(249, 248, 245, 0.80);
+  --glass-bg-lens: rgba(255, 255, 255, 0.44);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-blur: 20px;
+  --glass-chroma-r: rgba(226, 118, 86, 0.22);
+  --glass-chroma-b: rgba(23, 90, 228, 0.20);
+  --glass-specular: rgba(255, 255, 255, 0.92);
+  --glass-cool-shadow:
+    0 14px 36px -6px rgba(24, 46, 86, 0.14),
+    0 4px 14px -2px rgba(20, 44, 92, 0.08);
+  --glass-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+    inset 2px 0 3px var(--glass-chroma-b),
+    inset -2px 0 3px var(--glass-chroma-r),
+    inset 0 -1.5px 2px rgba(24, 46, 86, 0.10),
+    var(--glass-cool-shadow);
+  --glass-lens-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 3.5px 0 6px rgba(23, 90, 228, 0.24),
+    inset -3.5px 0 6px rgba(226, 118, 86, 0.24),
+    inset 0 -2.5px 5px rgba(20, 44, 92, 0.14),
+    0 12px 26px -6px rgba(20, 44, 92, 0.20),
+    0 2px 8px rgba(24, 46, 86, 0.11);
+
+  /* Text Halo over Moving Backgrounds */
+  --halo-light: 0 1px 14px rgba(249, 248, 245, 0.95), 0 0 3px rgba(249, 248, 245, 0.98);
+
+  /* Typography — Unified Zen Maru Gothic for headings & body */
+  --font-jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-en: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+
+  /* Fluid Type Scale — body >= 17px, labels readable (iOS legibility) */
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --text-lead: clamp(1.125rem, 1.06rem + 0.35vw, 1.32rem);
+  --text-h3: clamp(1.25rem, 1.14rem + 0.55vw, 1.6rem);
+  --text-h2: clamp(1.75rem, 1.38rem + 1.8vw, 2.75rem);
+  --text-h1: clamp(2.4rem, 1.65rem + 4vw, 4.5rem);
+  --text-display-en: clamp(2.8rem, 1.4rem + 5.5vw, 6.5rem);
+
+  /* Layout, Spacing & Touch Targets */
+  --container-max: 1200px;
+  --container-narrow: 880px;
+  --gutter: clamp(20px, 5.5vw, 72px);
+  --section-pad-y: clamp(80px, 10.5vw, 144px);
+  --header-height: 76px;
+  --tap-min: 48px;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 36px;
+
+  /* Motion — dinggao cubic-bezier(0.22, 1, 0.36, 1) & restrained underdamped spring */
+  --ease-dinggao: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-damped: var(--ease-dinggao);
+  --ease-spring: cubic-bezier(0.22, 1.14, 0.36, 1);
+  --ease-out: var(--ease-dinggao);
+  --ease-bounce: var(--ease-spring);
+  --duration-fast: 280ms;
+  --duration-base: 540ms;
+  --duration-reveal: 780ms;
+  --duration-slow: 980ms;
+  --cycle-ambient: 5.6s;
+
+  /* Elevation — Warm Carbon-tinted Shadows (cards) + Cool Translucent (glass) */
+  --shadow-soft: 0 14px 36px rgba(43, 29, 26, 0.075), 0 2px 8px rgba(43, 29, 26, 0.04);
+  --shadow-lift: 0 24px 56px rgba(43, 29, 26, 0.13), 0 4px 14px rgba(43, 29, 26, 0.06);
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-petals: 40;
+  --z-progress: 95;
+  --z-header: 100;
+  --z-ring: 145;
+  --z-floating: 160;
+  --z-drawer: 200;
+  --z-skip: 400;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+}
