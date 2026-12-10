@@ -951,7 +951,7 @@
 .sp-dock__track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 2px;
   isolation: isolate;
@@ -963,7 +963,7 @@
   top: 0;
   left: 0;
   height: 54px;
-  width: 25%;
+  width: 50%;
   border-radius: 999px;
   pointer-events: none;
   z-index: 2;

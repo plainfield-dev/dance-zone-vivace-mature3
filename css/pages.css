@@ -385,7 +385,7 @@ body.curtain-skipped .hero-photo-main {
 
 /* ---------- Concept acts ---------- */
 .hero + #concept {
-  padding-top: clamp(32px, 5vw, 72px);
+  padding-top: clamp(24px, 4vw, 56px);
 }
 
 .act {
@@ -2904,13 +2904,17 @@ body[data-page="index"] .cta-flower img {
   color: var(--surface-white);
 }
 
-/* Subpage anchor jump clearance under header + sticky gooey subnav */
+/* Index anchor jump clearance under header (sticky subnav removed on index) */
 #concept,
 #become,
 #voices,
 #reasons,
 #gallery,
-#instructors,
+#instructors {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* Subpage anchor jump clearance under header + sticky gooey subnav */
 #pricing,
 #schedule,
 #calendar,
